@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:joyjoy/brands/brands.dart';
 import 'package:joyjoy/core/theme/app_colors.dart';
 import 'package:joyjoy/core/theme/app_spacing.dart';
 import 'package:joyjoy/core/theme/app_typography.dart';
 
 /// `ThemeData` claro e escuro montados só a partir dos tokens.
 abstract final class AppTheme {
-  static final ThemeData light = _build(
-    AppPalette.lightScheme,
-    AppColors.light,
-  );
-  static final ThemeData dark = _build(AppPalette.darkScheme, AppColors.dark);
+  /// Temas da marca do build.
+  static final ThemeData light = lightOf(currentBrand);
+  static final ThemeData dark = darkOf(currentBrand);
+
+  /// Temas de uma marca qualquer (os testes de contraste usam todas).
+  static ThemeData lightOf(BrandConfig brand) =>
+      _build(brand.lightScheme, brand.lightColors);
+  static ThemeData darkOf(BrandConfig brand) =>
+      _build(brand.darkScheme, brand.darkColors);
 
   static ThemeData _build(ColorScheme scheme, AppColors brand) {
     final base = ThemeData(useMaterial3: true, colorScheme: scheme);

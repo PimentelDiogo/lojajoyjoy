@@ -34,6 +34,9 @@ jobs:
 
       - run: flutter pub get
 
+      - name: Marca JOYJOY (logo/ícones nos assets — ADR-0015)
+        run: dart run tool/brand/prepare.dart joyjoy
+
       - name: Formatação
         run: dart format --output=none --set-exit-if-changed lib test
 
@@ -44,11 +47,24 @@ jobs:
         # Os testes de integração (tag `integration`) rodam no database.yml.
         run: flutter test --coverage
 
-      - name: Build web (--wasm)
-        # Smoke build: valida que compila para WebAssembly. Valores fictícios
-        # só para passar da tela de configuração ausente.
-        run: >
-          flutter build web --release --wasm
-          --dart-define=SUPABASE_URL=https://example.supabase.co
-          --dart-define=SUPABASE_ANON_KEY=ci-build
-          --dart-define=APP_BASE_URL=https://example.com
+      - name: Build web (--wasm) de cada marca
+        # Smoke build: valida que cada marca compila para WebAssembly e que o
+        # HTML gerado não ficou com marcador. Valores fictícios só para passar
+        # da tela de configuração ausente.
+        run: |
+          for dir in brands/*/; do
+            brand="$(basename "$dir")"
+            echo "::group::$brand"
+            dart run tool/brand/prepare.dart "$brand"
+            flutter build web --release --wasm \
+              --dart-define=BRAND="$brand" \
+              --dart-define=SUPABASE_URL=https://example.supabase.co \
+              --dart-define=SUPABASE_ANON_KEY=ci-build \
+              --dart-define=APP_BASE_URL=https://example.com
+            # O build levou os arquivos da marca certa e nenhum marcador sobrou.
+            grep -qx "$brand" build/web/assets/assets/brand/brand_id.txt
+            if grep -q "__BRAND_\|__COLOR_" build/web/index.html; then
+              echo "::error::Marcador sobrando no index.html de $brand"; exit 1
+            fi
+            echo "::endgroup::"
+          done

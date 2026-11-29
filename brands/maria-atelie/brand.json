@@ -1,0 +1,15 @@
+{
+  "id": "maria-atelie",
+  "name": "Maria Ateliê",
+  "shortName": "Maria Ateliê",
+  "description": "Peças do ateliê. Escolha e finalize o pedido pelo WhatsApp.",
+  "colors": {
+    "backgroundLight": "#F7F8F0",
+    "backgroundDark": "#141A15",
+    "foregroundLight": "#1F2A20",
+    "foregroundDark": "#E4EBE1",
+    "accent": "#C9A227",
+    "accent2": "#A8D5A2",
+    "accent3": "#2E6B3F"
+  }
+}

@@ -132,6 +132,18 @@ fvm flutter analyze && fvm flutter test
 fvm flutter test --run-skipped -t integration   # queries reais contra o Supabase local
 ```
 
+## Multi-cliente (ADR-0015, proposto — passos 1 e 2 implementados)
+- Uma base na `main`; marca escolhida no build por `--dart-define=BRAND=<id>` (o `--flavor` não vale para web).
+  Tokens em `lib/brands/<id>.dart` (registrar em `brands.dart`/`allBrands`); logo, ícones e `brand.json` em
+  `brands/<id>/`. **Antes de `flutter run/test/build`: `fvm dart run tool/brand/prepare.dart <id>`** (gera
+  `web/index.html`, `web/manifest.json`, `web/icons/`, `assets/brand/` — fora do git; editar os templates em
+  `tool/brand/templates/`). `BRAND` ≠ marca preparada → `ConfigErrorApp` no boot.
+- `AppPalette`/`AppColors.light|dark`/`AppConstants.storeName` são getters da marca do build. Testes de
+  contraste rodam para todas as marcas (`AppTheme.lightOf/darkOf`). Deploys: Variable `BRAND` (padrão `joyjoy`).
+- Cada cliente tem um projeto Supabase, um projeto Vercel e um GitHub Environment. Mesmas migrations para todos.
+- Ficha por cliente: `brands/<id>/README.md` (JOYJOY, Maria Ateliê). **Nunca** `if (brand == ...)` em tela:
+  diferença de produto vira configuração.
+
 ## Decisões (ADR) / Requisitos
 - ADRs: `docs/adr/README.md`
 - SDD (requisitos, modelo de dados, fluxos, testes, roadmap): `docs/sdd/SDD.md`

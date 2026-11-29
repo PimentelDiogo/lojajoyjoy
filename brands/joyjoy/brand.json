@@ -1,0 +1,15 @@
+{
+  "id": "joyjoy",
+  "name": "JOYJOY",
+  "shortName": "JOYJOY",
+  "description": "Moda feminina e masculina. Escolha suas peças e finalize o pedido pelo WhatsApp.",
+  "colors": {
+    "backgroundLight": "#FCF3EA",
+    "backgroundDark": "#1D1916",
+    "foregroundLight": "#3A2E28",
+    "foregroundDark": "#F2E9E3",
+    "accent": "#E0662A",
+    "accent2": "#F4A7B9",
+    "accent3": "#A7C7E7"
+  }
+}
