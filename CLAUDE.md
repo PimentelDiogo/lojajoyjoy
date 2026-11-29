@@ -144,6 +144,10 @@ fvm flutter test --run-skipped -t integration   # queries reais contra o Supabas
 - Ficha por cliente: `brands/<id>/README.md` (JOYJOY, Maria Ateliê). **Nunca** `if (brand == ...)` em tela:
   diferença de produto vira configuração.
 
+- **Segmentos (ADR-0016, proposto — sem código ainda):** moda hoje; restaurante/agendamento só com cliente real.
+  Já vale: nada específico de moda (tamanho, cor, "peça", estoque) em partes compartilhadas (`order`, `cart`,
+  `admin`, `store`).
+
 ## Decisões (ADR) / Requisitos
 - ADRs: `docs/adr/README.md`
 - SDD (requisitos, modelo de dados, fluxos, testes, roadmap): `docs/sdd/SDD.md`

@@ -28,6 +28,7 @@ Status possíveis: `Proposto` → `Aceito` → (`Substituído por ADR-XXXX` | `D
 | 0013 | [CI no GitHub Actions + GitHub Pages temporário](0013-ci-github-actions-pages.md) | Aceito |
 | 0014 | [Modo de auditoria de estoque (fechamento temporário com prazo)](0014-modo-auditoria-estoque.md) | Proposto |
 | 0015 | [Flavors por cliente no Flutter Web (uma base, várias lojas)](0015-flavors-multi-cliente-web.md) | Proposto |
+| 0016 | [Segmentos de negócio (loja, restaurante, agendamento)](0016-segmentos-de-negocio.md) | Proposto |
 
 ## Visão geral das decisões
 
