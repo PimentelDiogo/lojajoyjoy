@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:joyjoy/brands/brands.dart';
 import 'package:joyjoy/core/theme/app_colors.dart';
 import 'package:joyjoy/core/theme/app_theme.dart';
 import 'package:joyjoy/core/theme/contrast.dart';
 
-/// Garante o compromisso do ADR-0009: texto com contraste AA (≥ 4.5:1).
+/// Garante o compromisso do ADR-0009: texto com contraste AA (≥ 4.5:1),
+/// em **todas** as marcas registradas (ADR-0015).
 void main() {
   test('contrastRatio: preto/branco = 21 e cor com ela mesma = 1', () {
     expect(contrastRatio(Colors.black, Colors.white), closeTo(21, 0.01));
@@ -12,8 +14,10 @@ void main() {
   });
 
   for (final (name, theme) in [
-    ('claro', AppTheme.light),
-    ('escuro', AppTheme.dark),
+    for (final b in allBrands) ...[
+      ('${b.id} claro', AppTheme.lightOf(b)),
+      ('${b.id} escuro', AppTheme.darkOf(b)),
+    ],
   ]) {
     group('tema $name', () {
       final s = theme.colorScheme;

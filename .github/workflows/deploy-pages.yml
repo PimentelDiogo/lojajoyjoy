@@ -28,6 +28,8 @@ jobs:
       # por isso fica em "Variables", não em "Secrets".
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+      # Marca do site (ADR-0015). Sem a Variable BRAND, publica a JOYJOY.
+      BRAND: ${{ vars.BRAND || 'joyjoy' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,6 +54,9 @@ jobs:
 
       - run: flutter pub get
 
+      - name: Marca (logo, ícones, index.html e manifest — ADR-0015)
+        run: dart run tool/brand/prepare.dart "$BRAND"
+
       - name: Build web (--wasm, base-href do Pages)
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -59,6 +64,7 @@ jobs:
         run: >
           flutter build web --release --wasm
           --base-href "${BASE_PATH:-}/"
+          --dart-define=BRAND="$BRAND"
           --dart-define=SUPABASE_URL="$SUPABASE_URL"
           --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
           --dart-define=APP_BASE_URL="$BASE_URL"

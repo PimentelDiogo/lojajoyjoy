@@ -46,3 +46,12 @@ supabase/.env
 
 # Vercel
 .vercel
+
+# Marca (ADR-0015): gerados por `dart run tool/brand/prepare.dart <marca>`
+# a partir de brands/<marca>/ e tool/brand/templates/.
+/assets/brand/*
+!/assets/brand/.gitkeep
+/web/index.html
+/web/manifest.json
+/web/favicon.png
+/web/icons/

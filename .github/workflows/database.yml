@@ -66,6 +66,9 @@ jobs:
 
       - run: flutter pub get
 
+      - name: Marca JOYJOY (logo/ícones nos assets — ADR-0015)
+        run: dart run tool/brand/prepare.dart joyjoy
+
       - name: Testes de integração (app × Supabase real)
         run: flutter test --run-skipped -t integration
 
